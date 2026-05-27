@@ -1,4 +1,4 @@
-# Community Pulse AI
+# Toxic Pulse
 
 > AI-powered community health dashboard for Reddit moderators — built with Devvit + Google Gemini.
 
@@ -6,7 +6,7 @@
 
 ## What it does
 
-Every time a post is created in your subreddit, Community Pulse:
+Every time a post is created in your subreddit, Toxic Pulse:
 
 1. Sends the post to **Gemini 2.0 Flash** for **sentiment + toxicity analysis**
 2. Updates a **rolling health score** (0–100) for the community

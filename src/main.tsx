@@ -1,5 +1,12 @@
 import { Devvit } from "@devvit/public-api";
 
+// Enable required plugins
+Devvit.configure({
+  redditAPI: true,
+  redis: true,
+  http: true, // Required for the Gemini API fetch calls
+});
+
 // Register triggers
 import "./triggers/postCreated.js";
 
@@ -23,8 +30,8 @@ Devvit.addSettings([
 // Custom post type — the dashboard lives here
 // ------------------------------------------------------------------
 Devvit.addCustomPostType({
-  name: "Community Pulse Dashboard",
-  description: "AI-powered community health monitor",
+  name: "Toxic Pulse Dashboard",
+  description: "AI-powered toxicity monitor",
   render: CommunityDashboard,
 });
 
@@ -32,7 +39,7 @@ Devvit.addCustomPostType({
 // Menu action — lets mods create a dashboard post in one click
 // ------------------------------------------------------------------
 Devvit.addMenuItem({
-  label: "📊 Create Community Pulse Dashboard",
+  label: "📊 Create Toxic Pulse Dashboard",
   location: "subreddit",
   forUserType: "moderator",
 
@@ -41,7 +48,8 @@ Devvit.addMenuItem({
 
     await context.reddit.submitPost({
       subredditName: subreddit.name,
-      title: "Community Pulse — Health Dashboard",
+      title: "Toxic Pulse — Toxicity Dashboard",
+      type: "Toxic Pulse Dashboard",
       preview: (
         <vstack alignment="center middle" width="100%" height="100%" backgroundColor="#0f0f0f">
           <text color="#ffffff" size="large">Loading dashboard…</text>

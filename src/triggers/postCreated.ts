@@ -20,7 +20,7 @@ Devvit.addTrigger({
     const apiKey    = await context.settings.get<string>("geminiApiKey") ?? "";
 
     if (!apiKey) {
-      console.error("[CommunityPulse] No Gemini API key configured.");
+      console.error("[ToxicPulse] No Gemini API key configured.");
       return;
     }
 
@@ -36,7 +36,7 @@ Devvit.addTrigger({
     try {
       result = await analyzePost(post.title, post.body ?? "", apiKey);
     } catch (err) {
-      console.error("[CommunityPulse] AI analysis failed:", err);
+      console.error("[ToxicPulse] AI analysis failed:", err);
       return;
     }
 
@@ -67,7 +67,7 @@ Devvit.addTrigger({
     await appendAlerts(context.redis, subreddit, newAlerts);
 
     console.log(
-      `[CommunityPulse] Processed post "${post.title}" | ` +
+      `[ToxicPulse] Processed post "${post.title}" | ` +
       `sentiment=${result.sentiment.toFixed(2)} toxicity=${result.toxicity.toFixed(2)} ` +
       `health=${health.overall} (${health.label})`
     );

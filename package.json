@@ -1,7 +1,7 @@
 {
-  "name": "community-pulse-ai",
+  "name": "toxic-pulse",
   "version": "0.1.0",
-  "description": "AI-powered community health dashboard for Reddit moderators",
+  "description": "AI-powered toxicity monitor for Reddit moderators",
   "main": "src/main.tsx",
   "scripts": {
     "dev": "devvit playtest",

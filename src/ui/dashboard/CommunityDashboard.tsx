@@ -89,7 +89,7 @@ export const CommunityDashboard: Devvit.CustomPostComponent = (context) => {
         backgroundColor="#0f0f0f"
         gap="small"
       >
-        <text color="#ffffff" size="large" weight="bold">Community Pulse AI</text>
+        <text color="#ffffff" size="large" weight="bold">Toxic Pulse</text>
         <text color="#6b7280" size="medium">No data yet. Create a post to start analysis.</text>
       </vstack>
     );
@@ -111,7 +111,7 @@ export const CommunityDashboard: Devvit.CustomPostComponent = (context) => {
     >
       {/* Header */}
       <hstack alignment="start middle" gap="small">
-        <text color="#ffffff" size="xlarge" weight="bold">Community Pulse</text>
+        <text color="#ffffff" size="xlarge" weight="bold">Toxic Pulse</text>
         <text color="#6b7280" size="small">r/{subreddit}</text>
       </hstack>
 
